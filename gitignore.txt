@@ -1,0 +1,21 @@
+# Raw personal health data - NEVER commit
+data/raw/
+*.zip
+*.xml
+export*/
+
+# Block every CSV file anywhere in the repo...
+*.csv
+# ...except the anonymized summary tables
+!data/processed/*.csv
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
