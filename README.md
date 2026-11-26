@@ -1,67 +1,312 @@
-# LifeLens: Decoding Personal Behavior Through Apple Health Data
+# LifeLens
 
-A personal data science project analyzing my own iPhone Health data spanning 2018-2026 (with a data gap in 2021-2023): physical activity, walking biomechanics and headphone audio exposure.
+*Decoding Personal Behavior Through Apple Health Data*
+
+**Course Name:** DSA 210
+
+## Project Overview
+
+LifeLens is a personal data science project that investigates the relationships between daily physical activity, walking biomechanics, and behavioral patterns using my own Apple Health data.
+
+The dataset consists of approximately 339,219 records across 14 different health and mobility categories.
+
+Rather than focusing only on conventional activity metrics such as daily step count and calorie expenditure, this project explores how physical activity is associated with walking asymmetry, walking speed, step length, and other biomechanical measurements.
+
+The project combines statistical analysis, data visualization, time series analysis, and machine learning to discover, explain, and predict personal behavioral patterns.
 
 ## Motivation
-My phone has been recording how I move since 2018. Beyond step counts, it also measures *how* I walk (speed, step length, asymmetry, double support time) and how loud I listen to music. LifeLens uses this record to explore how my lifestyle changed over the years, what shapes the way I walk, and whether my behavior is predictable.
 
-## Data
-| Variable | Period | Notes |
-|---|---|---|
-| Steps, walking distance, floors climbed | Nov 2018 to Jan 2021, Oct 2023 to Nov 2026 | ~1,960 days with records (see data gap below) |
-| Headphone audio level (dB) | Oct 2019 to Nov 2026 | ~45k measurements |
-| Walking speed, step length, asymmetry, double support | Oct 2023 to Nov 2026 | Measured while walking |
-| Active / basal energy | Oct 2023 to Nov 2026 | Phone estimates |
+Our smartphones continuously collect large amounts of personal health data. However, these measurements are often presented as isolated statistics rather than meaningful relationships.
 
-- **Source:** My own Apple Health export (iPhone).
-- **Privacy:** Raw exports are **not** included in this repository. Only anonymized, aggregated tables are shared. Personal attributes (height, weight, device details) are removed.
+I wanted to investigate whether my own historical health data could reveal behavioral patterns that I might not otherwise notice in my daily life.
 
-## Pre-registered Hypotheses
-These hypotheses were defined **before** any testing was performed.
+In particular, I am interested in understanding whether accumulated physical activity is associated with changes in my walking mechanics and whether historical behavioral patterns can be used to predict future activity.
 
-### Main hypotheses
+## Main Research Question
 
-**H1: Lifestyle evolution from 2018 to 2026**
-Have my physical activity patterns undergone significant structural changes over time (e.g., during the 2020 pandemic)?
-- H₀: There are no structural changes in my daily step count over time.
-- H₁: There is at least one structural change in my daily step count over time.
-- *Method:* Time series analysis, change point detection. Because of the 2021-2023 data gap, change points are searched separately within two periods (Nov 2018 to Jan 2021 and Oct 2023 to Nov 2026), and the two periods are then compared. Missing days are not imputed.
+How can personal Apple Health data be used to discover, explain, and predict patterns in physical activity, walking biomechanics, and daily behavior?
 
-**H2: The sound of movement**
-Do I walk faster or slower when I am listening to something on headphones?
-- H₀: My walking speed is the same whether or not I am listening to something on headphones.
-- H₁: My walking speed is different when I am listening to something on headphones.
-- *Method:* Matching each walking speed measurement with the times I was using headphones, then comparing the two groups while accounting for time of day and weekday/weekend.
+## Research Questions
 
-**H3: What drives my walking asymmetry?**
-Is walking asymmetry associated with walking speed, time of day, the number of steps I have taken so far that day, and the number of floors climbed?
-- H₀: None of these factors are associated with walking asymmetry.
-- H₁: At least one of these factors is associated with walking asymmetry.
-- *Method:* A single multivariable model. Since most asymmetry values are zero, a two-part model is used (presence of asymmetry, then its magnitude).
+1. Do physical activity levels differ between weekdays and weekends?
 
-**H4: Predicting tomorrow's activity**
-Can my past activity predict next-day step count better than simple baselines?
-- H₀: Machine learning models do not outperform baseline models (e.g., "same as yesterday", weekly average).
-- H₁: Machine learning models outperform baseline models.
-- *Method:* Linear Regression, Random Forest, gradient boosting; chronological train/test split; MAE and RMSE.
+2. Is headphone audio exposure associated with walking speed?
 
-### Supporting analyses
-- **S1 (Weekday vs. weekend):** Does my mean daily step count differ between weekdays and weekends? (also used as a feature in H4)
-- **S2 (Hidden daily profiles):** Can distinct types of days be identified with unsupervised learning? (K-Means, PCA, silhouette score)
+3. Does step length increase with walking speed?
 
-### Statistical notes
-- Multiple testing is corrected using the Holm method.
-- Results describe associations only; no causal claims are made.
-- Findings belong to a single person and are not generalized to a population.
+4. Is cumulative daily step count associated with increased walking asymmetry?
+
+5. Does walking asymmetry vary with walking speed?
+
+6. Is stair-climbing activity associated with walking asymmetry?
+
+7. Does walking asymmetry differ across periods of the day?
+
+8. Can distinct daily behavioral profiles be discovered using unsupervised learning?
+
+9. Can historical activity data predict next-day step count?
+
+10. Have my physical activity patterns undergone structural changes over time?
+
+11. Can walking asymmetry be predicted using activity and biomechanical measurements?
+
+## Hypotheses
+
+1. **H₀:** Mean daily step count does not differ between weekdays and weekends.
+
+    **H₁:** Mean daily step count differs between weekdays and weekends.
+
+2. **H₀:** There is no association between headphone audio exposure and walking speed.
+
+    **H₁:** There is an association between headphone audio exposure and walking speed.
+
+3. **H₀:** There is no positive association between walking speed and step length.
+
+    **H₁:** Walking speed is positively associated with step length.
+
+4. **H₀:** There is no positive association between cumulative daily step count and walking asymmetry.
+
+    **H₁:** A higher cumulative daily step count is associated with increased walking asymmetry.
+
+5. **H₀:** There is no association between walking speed and walking asymmetry.
+
+    **H₁:** Walking asymmetry varies with walking speed.
+
+6. **H₀:** There is no positive association between stair-climbing activity and walking asymmetry.
+
+    **H₁:** Greater stair-climbing activity is associated with increased walking asymmetry.
+
+7. **H₀:** Walking asymmetry does not differ between morning, afternoon, and evening.
+
+    **H₁:** Walking asymmetry differs across at least two periods of the day.
+
+8. **Exploratory Research Question:** Can distinct and stable daily behavioral profiles be identified using unsupervised machine learning?
+
+9. **H₀:** Machine learning models do not outperform baseline models in predicting next-day step count.
+
+    **H₁:** Machine learning models outperform baseline models in predicting next-day step count.
+
+10. **H₀:** There are no structural changes in physical activity patterns over time.
+
+    **H₁:** There is at least one structural change in physical activity patterns over time.
+
+11. **H₀:** Physical activity and biomechanical features do not improve walking asymmetry predictions compared with a baseline model.
+
+    **H₁:** Physical activity and biomechanical features improve walking asymmetry predictions compared with a baseline model.
+
+## Dataset
+
+The dataset used in this project was obtained directly from my personal Apple Health export. It contains historical measurements of physical activity, walking biomechanics, energy expenditure, and headphone audio exposure collected through my personal phone. The dataset covers the period from November 2018 to November 2026, with an approximately two-year gap in data collection between 2021 and 2023.
+
+### Dataset Overview
+
+- **Data Source:** Apple Health
+
+- **Data Ownership:** Personal data
+
+- **Total Records:** 339,219
+
+- **Total Available Data Categories:** 14
+
+- **Selected Data Categories for Analysis:** 9
+
+- **Original File Format:** XML
+
+- **Processed File Format:** CSV
+
+### Available Data Categories
+
+| **Feature** | **Number of Records** |
+| --- | --- |
+| Basal Energy Burned | 60,327 |
+| Headphone Audio Exposure | 45,264 |
+| Step Count | 43,250 |
+| Walking and Running Distance | 41,875 |
+| Walking Speed | 33,935 |
+| Walking Step Length | 33,932 |
+| Active Energy Burned | 31,181 |
+| Walking Double Support Percentage | 28,321 |
+| Walking Asymmetry | 16,565 |
+| Floors Climbed | 4,153 |
+| Headphone Audio Notifications | 338 |
+| Walking Steadiness | 76 |
+| Height | 1 |
+| Body Mass | 1 |
+
+### Feature Selection
+
+Although the original dataset contains 14 different data categories, 9 primary categories have been selected for analysis based on their relevance to the research questions and hypotheses.
+
+The remaining five categories (Basal Energy Burned, Headphone Audio Notifications, Walking Steadiness, Height, and Body Mass) are excluded from the primary analysis due to limited relevance or insufficient observations.
+
+This selection allows the project to focus on the relationships between physical activity, walking biomechanics, and daily behavioral patterns.
+
+## Methodology
+
+The project follows a structured data science workflow consisting of data preprocessing, exploratory data analysis, statistical hypothesis testing, machine learning, and interactive visualization.
+
+### 1. Data Preprocessing
+
+- Data extraction from Apple Health XML files
+
+- Conversion of raw data into CSV format
+
+- Missing value and duplicate record detection
+
+- Timestamp and measurement unit standardization
+
+- Temporal alignment of different data categories
+
+- Daily and hourly data aggregation
+
+- Feature engineering and outlier analysis
+
+### 2. Exploratory Data Analysis (EDA)
+
+- Daily, weekly, and monthly physical activity patterns
+
+- Statistical distributions of walking biomechanics
+
+- Correlation analysis between selected variables
+
+- Activity heatmaps and time series visualizations
+
+- Detection of unusual behavioral patterns
+
+- Long-term changes in physical activity
+
+### 3. Statistical Hypothesis Testing
+
+Each research question will be investigated using appropriate statistical or computational methods.
+
+| Research Question | Planned Analysis Method |
+| --- | --- |
+| 1. Weekday vs. Weekend Activity | Statistical Comparison of Daily Step Counts |
+| 2. Audio Exposure and Walking Speed | Spearman Correlation and Regression |
+| 3. Walking Speed and Step Length | Correlation and Linear Regression |
+| 4. Cumulative Step Count and Walking Asymmetry | Multiple Regression |
+| 5. Walking Speed and Asymmetry | Linear and Nonlinear Regression |
+| 6. Stair Climbing and Asymmetry | Multiple Regression |
+| 7. Time of Day and Asymmetry | Repeated Measures Analysis |
+| 8. Hidden Behavioral Profiles (Exploratory) | K-Means Clustering, PCA, and Cluster Stability Analysis |
+| 9. Next-Day Step Count Prediction | Supervised Machine Learning and Baseline Comparison |
+| 10. Long-Term Behavioral Changes | Time Series Analysis and Change Point Detection |
+| 11. Walking Asymmetry Prediction | Supervised Machine Learning and Baseline Comparison |
+
+Statistical significance will be evaluated using a significance level of 0.05, with appropriate multiple testing corrections, confidence intervals, and effect sizes.
+
+Temporal dependencies and repeated observations will be considered throughout the analysis.
+
+### 4. Machine Learning
+
+Both supervised and unsupervised machine learning techniques will be explored.
+
+| **Model** | **Purpose** |
+| --- | --- |
+| Baseline Models | Reference prediction performance |
+| Linear Regression | Activity and asymmetry prediction |
+| Random Forest | Nonlinear prediction |
+| XGBoost | Advanced predictive modeling |
+| K-Means Clustering | Behavioral profile discovery |
+| PCA | Dimensionality reduction |
+| Isolation Forest | Anomaly detection |
+
+Predictive models will be evaluated using chronological data splits to prevent data leakage.
+
+### 5. Model Evaluation
+
+- Mean Absolute Error (MAE)
+
+- Root Mean Squared Error (RMSE)
+
+- R² Score
+
+- Silhouette Score
+
+- Cluster Stability
+
+- Feature Importance
+
+### 6. Interactive Visualization
+
+An interactive dashboard will be developed to present physical activity trends, walking biomechanics, statistical findings, behavioral profiles, and machine learning predictions.
+
+## Technologies & Tools
+
+| **Technology** | **Purpose** |
+| --- | --- |
+| Python | Core programming language |
+| Pandas | Data manipulation and preprocessing |
+| NumPy | Numerical computations |
+| SciPy | Statistical hypothesis testing |
+| Statsmodels | Statistical modeling and regression |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| Plotly | Interactive visualization |
+| Scikit-learn | Machine learning |
+| XGBoost | Predictive modeling |
+| Jupyter Notebook | Data analysis and experimentation |
+| Git & GitHub | Version control and documentation |
+| GitHub Pages | Interactive project presentation |
+
+## Expected Outcomes
+
+The project aims to:
+
+- Discover meaningful patterns in daily physical activity.
+
+- Investigate relationships between accumulated physical activity and walking biomechanics.
+
+- Examine the association between headphone audio exposure and walking behavior.
+
+- Identify factors associated with walking asymmetry.
+
+- Discover distinct daily behavioral profiles through unsupervised learning.
+
+- Evaluate the predictability of future physical activity and walking asymmetry.
+
+- Identify long-term behavioral changes and unusual activity patterns.
+
+- Present research findings through an interactive and accessible dashboard.
+
+The project ultimately aims to transform raw personal health data into meaningful behavioral insights through statistical analysis and machine learning.
 
 ## Limitations
-- **Data gap (Feb 2021 to Sep 2023):** Recording stopped across all metrics (steps and headphone audio alike), apart from a short period in May-June 2022. This points to a device/data transfer issue rather than inactivity. These days are treated as missing, not as zero activity.
-- Only H1 uses data from before the gap; H2, H3, H4 and S2 use data from October 2023 onward, when gait metrics became available.
-- Steps and gait are only recorded when the phone is carried.
-- Phone-based measurements may contain sensor and algorithm noise.
 
-## Repository Structure
-*(will be updated as the project progresses)*
+- The dataset represents a single individual, limiting the generalizability of the findings.
 
----
-*This is an independent personal project and is not affiliated with Apple Inc.*
+- Apple Health measurements may contain inaccuracies, missing values, or inconsistent recording frequencies.
+
+- Different data categories may not have complete temporal overlap.
+
+- Physical activity measurements may depend on device usage.
+
+- External factors such as weather, academic workload, and environmental conditions are not directly measured.
+
+- Physical fatigue is not directly recorded in the dataset.
+
+- Statistical associations do not necessarily imply causation.
+
+- Machine learning performance depends on the quality and temporal coverage of the available data.
+
+- The approximately two-year gap in data collection between 2021 and 2023 may affect long-term trend analysis and time series modeling.
+
+## Project Timeline
+
+| Period | Planned Tasks |
+| --- | --- |
+| November 24–30 | Project planning, repository setup, and initial documentation |
+| December 1–6 | Data cleaning, validation, and preprocessing |
+| December 7–13 | Exploratory data analysis and visualization |
+| December 14–20 | Statistical hypothesis testing |
+| December 21–27 | Machine learning and model evaluation |
+| December 28 – January 3 | Interactive dashboard development |
+| January 4–9 | Final analysis, documentation, and quality control |
+| January 10 | Final project submission |
+
+## Author
+
+**Yağmur Sarı - 35648**
+
+Sabancı University
+
