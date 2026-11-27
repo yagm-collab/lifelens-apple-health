@@ -19,3 +19,40 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+
+# LifeLens - Personal Health Data
+data/
+raw_data/
+processed_data/
+apple_health_export/
+export.xml
+export_cda.xml
+
+# Sensitive data files
+*.xml
+*.csv
+*.xlsx
+*.xls
+*.zip
+*.parquet
+*.jsonl
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+
+# Operating system files
+.DS_Store
+Thumbs.db
