@@ -96,8 +96,7 @@ How can personal Apple Health data be used to discover, explain, and predict pat
 
 ## Dataset
 
-The dataset used in this project was obtained directly from my personal Apple Health export. It contains historical measurements of physical activity, walking biomechanics, energy expenditure, and headphone audio exposure collected through my personal phone. The dataset covers the period from November 2018 to November 2026, with an approximately two-year gap in data collection between 2021 and 2023.
-
+The dataset used in this project was obtained directly from my personal Apple Health export. It contains historical measurements of physical activity, walking biomechanics, energy expenditure, and headphone audio exposure collected through my personal phone. The dataset covers the period from November 2018 to November 2026, with substantial gaps and reduced data availability between 2021 and 2023.
 ### Dataset Overview
 
 - **Data Source:** Apple Health
