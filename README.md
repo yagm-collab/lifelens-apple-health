@@ -141,6 +141,14 @@ The remaining five categories (Basal Energy Burned, Headphone Audio Notification
 
 This selection allows the project to focus on the relationships between physical activity, walking biomechanics, and daily behavioral patterns.
 
+## Data Privacy & Ethical Considerations
+
+This project uses my own personal health data. Raw health records and personally identifiable information will not be publicly shared.
+
+The repository will include analysis code, aggregated statistics, and privacy-conscious visualizations.
+
+This project is intended for educational and research purposes rather than medical diagnosis.
+
 ## Methodology
 
 The project follows a structured data science workflow consisting of data preprocessing, exploratory data analysis, statistical hypothesis testing, machine learning, and interactive visualization.
