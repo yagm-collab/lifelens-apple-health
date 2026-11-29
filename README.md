@@ -96,7 +96,8 @@ How can personal Apple Health data be used to discover, explain, and predict pat
 
 ## Dataset
 
-The dataset used in this project was obtained directly from my personal Apple Health export. It contains historical measurements of physical activity, walking biomechanics, energy expenditure, and headphone audio exposure collected through my personal phone. The dataset covers the period from November 2018 to November 2026, with substantial gaps and reduced data availability between 2021 and 2023.
+The dataset used in this project was obtained directly from my personal Apple Health export. It contains historical measurements of physical activity, walking biomechanics, energy expenditure, and headphone audio exposure collected through my personal phone. The dataset covers the period from November 2018 to November 2026, with sparse recording coverage in 2021–2022 and partial coverage in 2023. The full historical dataset is retained. The primary analysis uses records from January 2024 onward through the last available record in November 2026. Historical summaries use the full period, and sensitivity analyses compare results with the 2023–2026 and full historical periods. This choice is based on recording coverage rather than hypothesis outcomes.
+
 ### Dataset Overview
 
 - **Data Source:** Apple Health
@@ -139,14 +140,6 @@ Although the original dataset contains 14 different data categories, 9 primary c
 The remaining five categories (Basal Energy Burned, Headphone Audio Notifications, Walking Steadiness, Height, and Body Mass) are excluded from the primary analysis due to limited relevance or insufficient observations.
 
 This selection allows the project to focus on the relationships between physical activity, walking biomechanics, and daily behavioral patterns.
-
-## Data Privacy & Ethical Considerations
-
-This project uses my own personal health data. Raw health records and personally identifiable information will not be publicly shared.
-
-The repository will include analysis code, aggregated statistics, and privacy-conscious visualizations.
-
-This project is intended for educational and research purposes rather than medical diagnosis.
 
 ## Methodology
 
@@ -296,7 +289,7 @@ The project ultimately aims to transform raw personal health data into meaningfu
 
 - Machine learning performance depends on the quality and temporal coverage of the available data.
 
-- The approximately two-year gap in data collection between 2021 and 2023 may affect long-term trend analysis and time series modeling.
+- Sparse recording coverage in 2021–2022 and partial coverage in 2023 may affect long-term trend analysis and time series modeling. Missing days are not treated as zero activity.
 
 ## Project Timeline
 
@@ -316,4 +309,3 @@ The project ultimately aims to transform raw personal health data into meaningfu
 **Yağmur Sarı - 35648**
 
 Sabancı University
-
